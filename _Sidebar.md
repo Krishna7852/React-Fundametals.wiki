@@ -1,3 +1,2 @@
-its sidebar
-
-asasa
+ReactJS introduction
+Prerequisites to learn React
