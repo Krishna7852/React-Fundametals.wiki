@@ -1,2 +1,2 @@
-ReactJS introduction
-Prerequisites to learn React
+ **ReactJS introduction**
+> Prerequisites to learn React
