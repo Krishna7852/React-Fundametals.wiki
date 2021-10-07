@@ -1,4 +1,4 @@
-`
+```javascript
 class Employee extends React.Component {
   render(){
     return <div>
@@ -9,4 +9,4 @@ class Employee extends React.Component {
       </div>;
   }
 }
-`
+```
