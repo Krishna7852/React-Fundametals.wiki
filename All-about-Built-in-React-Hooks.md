@@ -30,7 +30,7 @@ Lets deep dive in details,
 This is the most important and most used hook in react. Its allows us to create state variables in a React function component.
 We are using this hook in order to store the state and use it inside the component. We call **useState** with one argument that represents the default value. It will return a stateful value and a function to update this value. We can simply use destructuring syntax to retrieve and name the value and the **setter** function. In the next example **count** is the stateful value and **setCount** is the setter function.
 
-```
+```javascript
 import React, { useState } from 'react';
 
 function App() {
