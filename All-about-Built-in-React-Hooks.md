@@ -298,3 +298,115 @@ function App() {
 }
 ```
 
+> # useRef
+**useRef to Reference React Elements**
+
+Refs are a special attribute that are available on all React components. They allow us to create a reference to a given element / component when the component mounts.
+
+useRef allows us to easily use React refs. They are helpful (as in the example below) when we want to directly interact with an element, such as to focus it with an input.
+
+```javascript
+function TextInputWithFocusButton() {
+  const inputEl = useRef(null);
+  const onButtonClick = () => {
+    // `current` points to the mounted text input element
+    inputEl.current.focus();
+  };
+  return (
+    <>
+      <input ref={inputEl} type="text" />
+      <button onClick={onButtonClick}>Focus the input</button>
+    </>
+  );
+}
+```
+
+common use case for **useRef** is to access a **DOM** element imperatively.
+
+
+> # useImperativeHandle
+
+**useImperativeHandle customizes the instance value that is exposed to parent components when using ref**
+
+ However, useImperativeHandle is rarely used.
+
+```javascript
+import React, { useState, forwardRef, useImperativeHandle, useRef } from 'react';
+
+const Child = forwardRef((props: any, ref: any) => {
+  const [count, setCount] = useState(10);
+  useImperativeHandle(ref, () => ({
+    setState: setCount, 
+  }));
+  return <p>{`Count: ${count}`}</p>
+});
+
+function App() {
+  const ref = useRef(null);
+  return (
+    <div>
+      <button onClick={() => ref?.current?.setState(0)}>
+        Clear
+      </button>
+      <Child ref={ref} />
+    </div>
+  );
+}
+```
+
+> # useLayoutEffect
+
+Another uncommon hook is **useLayoutEffect** which is similar to **useEffect** hook, the only difference is that it will run after rendering the component but before painting on the screen. 
+
+That means react will wait for the function to finish before updating the screen to the client.
+
+This runs synchronously immediately after React has performed all DOM mutations. This can be useful if you need to make DOM measurements (like getting the scroll position or other styles for an element) and then make DOM mutations or trigger a synchronous re-render by updating state.
+
+Basically, you will need to use this hook if you want to do something before the DOM is visually updated.
+
+```javascript
+// sample example
+useLayoutEffect(() => {
+    outerListRef.current &&
+     outerListRef.current.scrollTo({
+       left: 0,
+       top: scrollOffset,
+       behavior: 'auto',
+     })
+ })
+```
+
+> # useDebugValue
+
+**This hook is used to debug custom hooks using react developer tools.**
+
+```javascript
+import React, { useDebugValue, useEffect, useState } from 'react';
+
+const fetchData = () => new Promise((res) => res('data'))
+
+function useData() {
+  const [value, setValue] = useState()
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    fetchData()
+      .then(setValue)
+      .catch((err) => setError(err.message))
+  }, []);
+
+  useDebugValue({ value: value ?? 'loading...', error })
+
+  return value;
+}
+
+function App() {
+  const data = useData();
+  return (
+    <div className="App">
+      {data}
+    </div>
+  );
+}
+
+export default App;
+```
