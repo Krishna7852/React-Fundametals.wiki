@@ -212,3 +212,89 @@ If you use Context Consumer in the past you’ve likely used the consumer compon
 ```
 The **useContext** hook is basically a cleaner replacement for **Consumer** component.
 
+> # useReducer
+
+**useReducer is (Another) Powerful State Management Tool**
+
+**useReducer** is a hook for state management, much like useState and relies upon a kind of function called a reducer.
+
+It is an alternative to **useState**, and you can follow the Redux pattern with this special hook.
+
+![reducer-flow](https://miro.medium.com/max/4800/1*EdiFUfbTNmk_IxFDNqokqg.png)
+
+Instead of updating the state directly, you dispatch an action, that action will trigger a reducer function, and that reducer function computes and determine the next state. And finally, the state is passed down to UI components.
+
+```javascript
+import React, { useReducer } from 'react';
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'increment':
+      return state + 1;
+    case 'decrement':
+      return state - 1;
+    default:
+      return state
+  }
+}
+
+function App() {
+  const [count, dispatch] = useReducer(reducer, 0);
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => dispatch({type: 'increment'})}>
+        Increment
+      </button> 
+      <button onClick={() => dispatch({type: 'decrement'})}>
+        Decrement
+      </button>    
+    </div>
+  );
+}
+```
+
+> # useCallback
+**useCallback Prevents Callbacks from Being Recreated**.
+
+useCallback is a hook that is used for improving our component performance.
+
+When you define a function inside a react component, a new function object is created for every render of that component. In some cases, you want to memoize this function to prevent this behavior.
+
+```javascript
+const alertCounter = useCallBack(() => {
+   alert(`Counter is set to: ${count}`);
+}, [count]);
+```
+
+> # useMemo
+**useMemo Can Improve Expensive Operations**
+
+**useMemo** is very similar to **useCallback** and is for improving performance, but instead of being for callbacks, it is for storing the results of **expensive operations**.
+
+Memoization means that if a calculation has been done before with a given input, there's no need to do it again, because we already have the stored result of that operation.
+
+useMemo returns a value from the computation, which is then stored in a variable.
+
+
+```javascript
+import React, { useMemo } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+  const computation = useMemo(
+    () => expensiveComputation(count),
+    [count] // dependency array
+  );
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+      <p>Computation: {computation}</p>
+    </div>
+  );
+}
+```
+
