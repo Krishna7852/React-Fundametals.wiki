@@ -27,8 +27,15 @@ Lets deep dive in details,
 
 > # useState
 
-This is the most important and most used hook in react. Its allows us to create state variables in a React function component.
-We are using this hook in order to store the state and use it inside the component. We call **useState** with one argument that represents the default value. It will return a stateful value and a function to update this value. We can simply use destructuring syntax to retrieve and name the value and the **setter** function. In the next example **count** is the stateful value and **setCount** is the setter function.
+This is the most important and most used hook in react, Its allows us to create state variables in a React function component.
+
+We are using this hook in order to store the state and use it inside the component.
+
+We call **useState** with one argument that represents the default value, It will return a stateful value and a function to update this value. 
+
+We can simply use destructuring syntax to retrieve and name the value and the **setter** function. 
+
+In the bellow example **count** is the stateful value and **setCount** is the setter function.
 
 ```javascript
 import React, { useState } from 'react';
@@ -46,8 +53,162 @@ function App() {
 }
 ```
 
+> # useEffect
 
+**useEffect allow us perform side effects in function components.**
 
+Side effects are actions that can change our component state in an unpredictable fashion (that have cause 'side effects').
 
+useEffect accepts a callback function (called the 'effect' function), which will by default run every time the component re-renders.
 
+The bellow example contains similar behavior with **componentDidUpdate**
+
+```javascript
+useEffect(() => {
+  console.log(`componentDidUpdate`);
+})
+```
+**Run Again when a Value Changes**
+
+useEffect lets us conditionally perform effects with the dependencies array.
+
+The dependencies array is the second argument passed to **useEffect**.
+
+If any one of the values in the array changes, the effect function runs again.
+
+```javascript
+  useEffect(() => {
+     console.log(`count was changed to ${count}`);
+  }, [count]) // dependencies
+```
+
+If no values are included in the dependencies array, **useEffect** will only run on component **mount** and **unmount**.
+
+The bellow example contains similar behavior with **componentDidMount** and **componentWillUnmount**
+
+```javascript
+useEffect(() => {
+   console.log("componentDidMount");
+   const cleanup = () => {
+     console.log("componentWillUnmount");
+   }
+   return cleanup;
+}, []) // dependencies
+```
+**Fetch Data from an API**: useEffect is the hook to use when you want to make an HTTP request (namely, a GET request when the component mounts)
+
+Note that handling promises with the more concise async/await syntax requires creating a separate function.
+
+This is because the effect callback function cannot be **async**.
+
+In the example below, we resolve our promise (returned from axios) with a series of .then() callbacks to get our data.
+
+```javascript
+import React, { useState, useEffect } from "react";
+import { commonService } from '../services/Api';
+function App() {
+  const [data, setData] = useState({ hits: [] });
+
+  useEffect(() => {
+   commonService
+      .getHits()
+      .then((res) => {
+        setData(result.data);
+      })
+      .catch((error) => {
+        console.log('Opps Got the error::::---(', error);
+      });
+  }, []);
+
+  return (
+    <ul>
+      {data.hits.map(item => (
+        <li key={item.objectID}>
+          <a href={item.url}>{item.title}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default App;
+```
+> # useContext
+In simple word, **useContext** Helps Us Avoid Prop Drilling.
+
+_In some cases, it is fine to pass props through multiple components, but it is redundant to pass props through components which do not need it._
+
+Context is helpful for passing props down multiple levels of child components from a parent component and sharing state across our app component tree.
+
+The **useContext** hook removes the unusual-looking render props pattern that was required in consuming React Context before.
+
+Instead, useContext gives us a simple function to access the data we provided on the **value** prop of the Context Provider in any child component.
+
+**lets Create a Context Provider**,
+
+```javascript
+import React, { createContext } from "react";
+
+const defaultState = {username: 'loading...'};
+
+export const UserContext = createContext(defaultState);
+
+export const UserProvider = (props) => {
+  const [state, setState] = useState(defaultState);
+  
+  useEffect(() => {
+    fetchUser()
+     .then((user) => setState({ username: user.username });
+  }, []);
+    
+  return <UserContext.Provider value={state}>
+          {props.children}
+        </UserContext.Provider>
+};
+
+```
+
+* **UserContext** — The context object
+* **UserProvider** — A function component that renders its children inside the context provider provider.
+
+**Lets use the Context Provider,**
+
+```javascript
+import React, { useState } from 'react';
+import { UserProvider } from '../context/user';
+function App() {
+  return (
+    <div>
+      <UserProvider>
+         <Router>
+           {/* other components */}
+         </Router>  
+      </UserProvider>
+    </div>
+  );
+}
+```
+
+At this point every child of **UserProvider** can use **useContext** hook with UserContext as a parameter.
+
+```javascript
+import React, { useContext } from 'react';
+function Landing() {
+  const { username } = useContext(UserContext);
+  return <p>Hello {username} </p>
+}
+```
+
+You can use context value inside disconnected components, the important thing is to have the provider above in components hierarchy. 
+
+You can have nested providers in the same component tree, each context consumer will retrieve the value from the nearest provider.
+
+If you use Context Consumer in the past you’ve likely used the consumer component.
+
+```javascript
+<MyContext.Consumer>
+    {(state) => <p>{state.username}</p>}
+</MyContext.Consumer>
+```
+The **useContext** hook is basically a cleaner replacement for **Consumer** component.
 
