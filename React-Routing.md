@@ -12,6 +12,15 @@ React Router library contains three different npm packages for routing.
 
 Routing is the key part of all the web-applications. It plays a central role in static HTML pages as well as in the most complex React web applications. React router is a standard library that enables you to navigate between the different pages without reloading your whole page. It keeps the browser URL in sync with UI(data that will be displayed on the web page). It is mainly used for building single-page web applications.
 
+## Installation
+
+* Install react-router-dom
+* Note: Make sure that you're already working on a **create-react-app** before adding it to your project.
+
+`npm install react-router-dom`
+
+above command will give the routing support for your application, let see the usage of Routing components,
+
 ## React Router Components
 
 The basic React Router components commonly used in minimal navigation are BrowserRouter, Route, Switch, and Link.
@@ -34,3 +43,106 @@ ReactDOM.render(
   rootElement
 );
 ```
+
+### Switch
+
+The Switch component will only render the first route that matches/includes the path rather than rendering all matching routes. 
+
+It doesn't take any props. Also, it allows for nested routes to work properly, which is something that Router will not be able to handle.
+
+```javascript
+import React from "react";
+import ReactDOM from "react-dom";
+import { BrowserRouter, Switch } from "react-router-dom";
+import App from "./App";
+
+const rootElement = document.getElementById("root");
+ReactDOM.render(
+ <BrowserRouter>
+       <Switch>
+         <Route path="/" component={Home} />
+         <Route path="/signin" component={SignIn} />
+         <Route path="/signup" component={SignUp} />
+       </Switch>
+  </BrowserRouter>,
+         rootElement
+   );
+```
+
+### Route
+
+The route is used to render the component based on the specified path. 
+
+It is generally defined with two props- path and component. Here, the path represents the URL route and the component represents the page or the component that we want to render on that path.
+
+ If the path for a route is set to just "/", Switch would always render that route for all paths as it is a match. For example, if the path we’re on is /signin, this path does include a /. 
+
+As long as it includes the character, it will be considered a match, which does include nested routes. To solve this problem, we include another prop for that route, exact. As the name implies, the path has to be the same.
+
+### Link
+
+As the name indicates this component is used to create links that allow the application to navigate on different URLs and render its content without reloading the whole webpage.
+
+It is defined with only one prop- to. The to represents where to redirect upon click.
+
+```javascript
+<Link to="/sample">Click to redirect</Link>
+```
+
+### useHistory hook
+
+The useHistory hook gives you access to the **history** instance that you may use to navigate.
+
+```javascript
+ that you may use to navigate.import { useHistory } from "react-router-dom";
+
+function HomeButton() {
+  let history = useHistory();
+
+  function handleClick() {
+    history.push("/home");
+  }
+
+  return (
+    <button type="button" onClick={handleClick}>
+      Go home
+    </button>
+  );
+}
+
+```
+
+### useParams hook
+
+useParams returns an object of key/value pairs of URL parameters. Use it to access match.params of the current <Route>.
+
+```javascript
+import React from "react";
+import ReactDOM from "react-dom";
+import {
+  BrowserRouter as Router,
+  Switch,
+  Route,
+  useParams
+} from "react-router-dom";
+
+function BlogPost() {
+  let { slug } = useParams();
+  return <div>Now showing post {slug}</div>;
+}
+
+ReactDOM.render(
+  <Router>
+    <Switch>
+      <Route exact path="/">
+        <HomePage />
+      </Route>
+      <Route path="/blog/:slug">
+        <BlogPost />
+      </Route>
+    </Switch>
+  </Router>,
+  node
+);
+```
+
