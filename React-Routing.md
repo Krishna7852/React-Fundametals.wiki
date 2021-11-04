@@ -79,6 +79,10 @@ It is generally defined with two props- path and component. Here, the path repre
 
 As long as it includes the character, it will be considered a match, which does include nested routes. To solve this problem, we include another prop for that route, exact. As the name implies, the path has to be the same.
 
+```javascript
+<Route path=”/items” component={Items} />
+```
+
 ### Link
 
 As the name indicates this component is used to create links that allow the application to navigate on different URLs and render its content without reloading the whole webpage.
